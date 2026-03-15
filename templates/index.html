@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LegalEase — AI Legal Document Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Background texture -->
+    <div class="bg-texture"></div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">⚖</span>
+                <div class="logo-text">
+                    <span class="logo-name">LegalEase</span>
+                    <span class="logo-sub">AI Legal Documentation</span>
+                </div>
+            </div>
+            <div class="header-badge">Powered by Gemini</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <p class="hero-eyebrow">Professional Grade · AI-Powered · Instant</p>
+            <h1 class="hero-title">
+                Legal Documents,<br>
+                <em>Drafted in Seconds.</em>
+            </h1>
+            <p class="hero-desc">Generate comprehensive, professionally-worded legal documents tailored to your specific needs using the power of Google Gemini AI.</p>
+        </section>
+
+        <!-- Document Types Strip -->
+        <div class="doc-types-strip">
+            <span>NDA</span>
+            <span class="dot">·</span>
+            <span>Service Agreement</span>
+            <span class="dot">·</span>
+            <span>Employment Contract</span>
+            <span class="dot">·</span>
+            <span>Lease Agreement</span>
+            <span class="dot">·</span>
+            <span>Partnership Deed</span>
+            <span class="dot">·</span>
+            <span>MOU</span>
+            <span class="dot">·</span>
+            <span>Power of Attorney</span>
+        </div>
+
+        <!-- Form Section -->
+        <section class="form-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h2>Document Details</h2>
+                    <p>Fill in the fields below to generate your legal document</p>
+                </div>
+
+                <form id="docForm">
+
+                    <div class="form-row two-col">
+                        <div class="field-group">
+                            <label for="document_type">
+                                <span class="label-num">01</span>
+                                Document Type <span class="required">*</span>
+                            </label>
+                            <div class="input-wrap">
+                                <select id="document_type" name="document_type" required>
+                                    <option value="" disabled selected>Select document type...</option>
+                                    <optgroup label="Business Agreements">
+                                        <option value="Non-Disclosure Agreement (NDA)">Non-Disclosure Agreement (NDA)</option>
+                                        <option value="Service Agreement">Service Agreement</option>
+                                        <option value="Consulting Agreement">Consulting Agreement</option>
+                                        <option value="Partnership Agreement">Partnership Agreement</option>
+                                        <option value="Joint Venture Agreement">Joint Venture Agreement</option>
+                                        <option value="Memorandum of Understanding (MOU)">Memorandum of Understanding (MOU)</option>
+                                    </optgroup>
+                                    <optgroup label="Employment">
+                                        <option value="Employment Contract">Employment Contract</option>
+                                        <option value="Freelance Contract">Freelance Contract</option>
+                                        <option value="Independent Contractor Agreement">Independent Contractor Agreement</option>
+                                    </optgroup>
+                                    <optgroup label="Property">
+                                        <option value="Lease Agreement">Lease Agreement</option>
+                                        <option value="Rental Agreement">Rental Agreement</option>
+                                        <option value="Sale Agreement">Sale Agreement</option>
+                                    </optgroup>
+                                    <optgroup label="Legal">
+                                        <option value="Power of Attorney">Power of Attorney</option>
+                                        <option value="Demand Letter">Demand Letter</option>
+                                        <option value="Affidavit">Affidavit</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="dates">
+                                <span class="label-num">03</span>
+                                Key Dates
+                            </label>
+                            <div class="input-wrap">
+                                <input type="text" id="dates" name="dates"
+                                    placeholder="e.g. Effective: Jan 1 2025, Expires: Dec 31 2025">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="party_names">
+                            <span class="label-num">02</span>
+                            Parties Involved <span class="required">*</span>
+                        </label>
+                        <div class="input-wrap">
+                            <input type="text" id="party_names" name="party_names" required
+                                placeholder="e.g. Acme Corp (Disclosing Party) and John Doe (Receiving Party)">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="terms">
+                            <span class="label-num">04</span>
+                            Key Terms & Conditions
+                        </label>
+                        <div class="input-wrap">
+                            <textarea id="terms" name="terms" rows="5"
+                                placeholder="Describe the key terms, conditions, obligations, compensation, scope of work, or any specific clauses you want included..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="generateBtn" class="btn-generate">
+                            <span class="btn-icon">✦</span>
+                            <span class="btn-text">Generate Document</span>
+                            <span class="btn-shimmer"></span>
+                        </button>
+                        <button type="button" id="clearBtn" class="btn-clear">Clear Form</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingSection" class="loading-section hidden">
+            <div class="loading-card">
+                <div class="loading-animation">
+                    <div class="scale-icon">⚖</div>
+                    <div class="loading-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+                <p class="loading-title">Drafting your document...</p>
+                <p class="loading-sub">Gemini AI is carefully crafting your legal document with all necessary clauses and professional language.</p>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorSection" class="error-section hidden">
+            <div class="error-card">
+                <span class="error-icon">⚠</span>
+                <div>
+                    <p class="error-title">Generation Failed</p>
+                    <p id="errorMessage" class="error-msg"></p>
+                </div>
+                <button onclick="hideError()" class="error-close">✕</button>
+            </div>
+        </div>
+
+        <!-- Generated Document Output -->
+        <section id="outputSection" class="output-section hidden">
+            <div class="output-header">
+                <div class="output-header-left">
+                    <span class="output-tag">Generated Document</span>
+                    <h2 id="outputTitle" class="output-title">Legal Document</h2>
+                </div>
+                <div class="output-actions">
+                    <button onclick="copyDocument()" class="btn-action" id="copyBtn">
+                        <span>⎘</span> Copy
+                    </button>
+                    <button onclick="downloadDocument()" class="btn-action">
+                        <span>↓</span> Download
+                    </button>
+                    <button onclick="printDocument()" class="btn-action">
+                        <span>⎙</span> Print
+                    </button>
+                </div>
+            </div>
+
+            <div class="output-card">
+                <div id="documentOutput" class="document-output"></div>
+            </div>
+
+            <p class="legal-disclaimer">
+                <strong>Disclaimer:</strong> This document is AI-generated and intended as a starting template only.
+                Always review with a qualified legal professional before use.
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>LegalEase · Powered by Google Gemini AI · For educational use only</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('docForm');
+        const generateBtn = document.getElementById('generateBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const loadingSection = document.getElementById('loadingSection');
+        const errorSection = document.getElementById('errorSection');
+        const outputSection = document.getElementById('outputSection');
+
+        let generatedText = '';
+
+        // Handle form submission
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await generateDocument();
+        });
+
+        // Clear form
+        clearBtn.addEventListener('click', () => {
+            form.reset();
+            hideOutput();
+            hideError();
+        });
+
+        async function generateDocument() {
+            // Get form values
+            const data = {
+                document_type: document.getElementById('document_type').value,
+                party_names: document.getElementById('party_names').value,
+                dates: document.getElementById('dates').value,
+                terms: document.getElementById('terms').value,
+            };
+
+            // Show loading, hide others
+            showLoading();
+            hideError();
+            hideOutput();
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    generatedText = result.document;
+                    displayDocument(result.document, result.document_type);
+                } else {
+                    showError(result.error || 'An unexpected error occurred.');
+                }
+            } catch (err) {
+                showError('Network error: Could not connect to the server. Make sure Flask is running.');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function displayDocument(text, docType) {
+            document.getElementById('outputTitle').textContent = docType;
+            const formatted = text
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/^/, '<p>')
+                .replace(/$/, '</p>');
+            document.getElementById('documentOutput').innerHTML = formatted;
+            outputSection.classList.remove('hidden');
+            outputSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function copyDocument() {
+            navigator.clipboard.writeText(generatedText).then(() => {
+                const btn = document.getElementById('copyBtn');
+                btn.innerHTML = '<span>✓</span> Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.innerHTML = '<span>⎘</span> Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function downloadDocument() {
+            const blob = new Blob([generatedText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const title = document.getElementById('outputTitle').textContent;
+            a.download = title.replace(/\s+/g, '_') + '.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function printDocument() {
+            window.print();
+        }
+
+        function showLoading() {
+            generateBtn.disabled = true;
+            generateBtn.querySelector('.btn-text').textContent = 'Generating...';
+            loadingSection.classList.remove('hidden');
+        }
+
+        function hideLoading() {
+            generateBtn.disabled = false;
+            generateBtn.querySelector('.btn-text').textContent = 'Generate Document';
+            loadingSection.classList.add('hidden');
+        }
+
+        function showError(msg) {
+            document.getElementById('errorMessage').textContent = msg;
+            errorSection.classList.remove('hidden');
+            errorSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideError() {
+            errorSection.classList.add('hidden');
+        }
+
+        function hideOutput() {
+            outputSection.classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
